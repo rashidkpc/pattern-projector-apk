@@ -3,7 +3,7 @@
 import { useRouter, usePathname } from "next/navigation";
 import { DropdownIconButton } from "./buttons/dropdown-icon-button";
 import LanguageIcon from "@/_icons/language-icon";
-import { localeData } from "middleware";
+import { localeData } from "@/locales";
 
 export default function LanguageSwitcher({ ariaLabel }: { ariaLabel: string }) {
   const router = useRouter();

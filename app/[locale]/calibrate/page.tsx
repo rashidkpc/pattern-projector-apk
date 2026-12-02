@@ -412,7 +412,7 @@ export default function Page() {
   useEffect(() => {
     requestWakeLock();
     if ("launchQueue" in window) {
-      window.launchQueue.setConsumer(
+      (window as any).launchQueue.setConsumer(
         async (launchParams: { files: [FileSystemHandle] }) => {
           for (const handle of launchParams.files) {
             if (handle.kind == "file") {

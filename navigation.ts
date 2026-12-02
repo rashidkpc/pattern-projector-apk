@@ -1,4 +1,4 @@
-import { locales } from "middleware";
+import { locales } from "@/locales";
 import { createSharedPathnamesNavigation } from "next-intl/navigation";
 
 export const localePrefix = "always"; // Default

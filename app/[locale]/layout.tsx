@@ -1,9 +1,10 @@
 import "./globals.css";
 
-import { NextIntlClientProvider, useMessages } from "next-intl";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, unstable_setRequestLocale } from "next-intl/server";
 import { Inter } from "next/font/google";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { locales } from "@/locales";
 
 import type { Metadata } from "next";
 const inter = Inter({ subsets: ["latin"] });
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no",
   applicationName: APP_TITLE,
   title: APP_TITLE,
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -45,14 +46,19 @@ export const metadata: Metadata = {
   themeColor: "#000",
 };
 
-export default function LocaleLayout({
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
   children,
   params: { locale },
 }: {
   children: React.ReactNode;
   params: { locale: string };
 }) {
-  const messages = useMessages();
+  unstable_setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
     <html lang={locale}>
@@ -69,7 +75,6 @@ export default function LocaleLayout({
           {children}
         </NextIntlClientProvider>
       </body>
-      <GoogleAnalytics gaId="G-JP1MLBQSKC" />
     </html>
   );
 }

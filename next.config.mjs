@@ -1,18 +1,13 @@
-import withSerwistInit from "@serwist/next";
 import createNextIntlPlugin from "next-intl/plugin";
-
-const withSerwist = withSerwistInit({
-  swSrc: "app/sw.ts",
-  swDest: "public/sw.js",
-  cacheOnFrontEndNav: true,
-  reloadOnOnline: true,
-  disable: process.env.NODE_ENV === "development",
-});
 
 const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Fully static build: everything is emitted into out/ and bundled into the APK.
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   webpack: (config) => {
     config.resolve.alias.canvas = false;
     config.resolve.fallback = { fs: false };
@@ -20,4 +15,4 @@ const nextConfig = {
   },
 };
 
-export default withNextIntl(withSerwist(nextConfig));
+export default withNextIntl(nextConfig);
