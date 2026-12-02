@@ -426,6 +426,51 @@ export default function Page() {
     }
   });
 
+  // Allow the native Android shell to load a file uploaded over the LAN and
+  // immediately switch to projecting it.
+  useEffect(() => {
+    (window as any).__ppOpenUrl = async (url: string): Promise<string> => {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return `http-${res.status}`;
+        const blob = await res.blob();
+        const rawName = decodeURIComponent(url.split("/").pop() || "upload");
+        const name = rawName.replace(/^\d+-/, "");
+        const lower = name.toLowerCase();
+        let type = blob.type;
+        if (!type) {
+          type = lower.endsWith(".svg")
+            ? "image/svg+xml"
+            : lower.endsWith(".pdf")
+              ? "application/pdf"
+              : "";
+        }
+        const file = new File([blob], name, { type });
+        if (!isValidFile(file)) return "invalid";
+        const input = document.getElementById("pdfFile") as HTMLInputElement | null;
+        if (!input) return "noinput";
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        // Record the current window as a valid calibration context so the
+        // "window size changed" guard doesn't block the uploaded pattern.
+        localStorage.setItem(
+          "calibrationContext",
+          JSON.stringify(getCalibrationContext(!!document.fullscreenElement)),
+        );
+        setCalibrationValidated(true);
+        setIsCalibrating(false);
+        return "ok";
+      } catch (e) {
+        return "error";
+      }
+    };
+    return () => {
+      delete (window as any).__ppOpenUrl;
+    };
+  }, []);
+
   // Remove buy me a coffee button when calibrating and projecting
   useEffect(() => {
     const element = document.getElementById("bmc-wbtn");
