@@ -5,20 +5,23 @@ and serves it locally. It includes a one-button, camera-driven calibration flow 
 
 ## Build
 
-Requirements: Android SDK platform 34, Build Tools 35.0.0, JDK 11+, and the ARMv7 native capture
-library in `native/armeabi-v7a/` (included). Set `ANDROID_HOME` if the SDK is not at
-`$HOME/android-sdk`, then run:
+Requirements: Android SDK platform 34, Build Tools 35.0.0, and JDK 11+. Set `ANDROID_HOME` if the SDK
+is not at `$HOME/android-sdk`, then run:
 
 ```sh
 ./build.sh pattern-projector.apk
 ```
 
-The signed APK is written under `build/`. The script creates a local debug keystore on first use;
-that keystore is intentionally ignored by Git and should not be shared. This is a debug build, not
-a release-signing setup.
+The signed APK is written under `build/`. When an Android NDK is available (set `ANDROID_NDK_HOME` or
+`ANDROID_NDK_ROOT`, or install it under `$ANDROID_HOME/ndk/`), the script compiles
+`native/vcapture_jni.c` into the ARMv7 camera library as part of the build. Without an NDK it uses the
+checked-in ARMv7 library in `native/armeabi-v7a/`. The script creates a local debug keystore on first
+use; that keystore is intentionally ignored by Git and should not be shared. This is a debug build,
+not a release-signing setup.
 
-The web app is bundled in `assets/www/`. The camera bridge uses the included ARMv7 `libvcapture.so`
-and talks to the device's V4L2 camera at `/dev/video0`.
+The web app is bundled in `assets/www/`, so the APK build does not need Node.js or network access. The
+camera bridge talks directly to the device's V4L2 camera at `/dev/video0` (the Android camera service
+is disabled on the target projector).
 
 ## Automatic calibration
 
@@ -35,3 +38,7 @@ Saved calibration is mirrored by the native app and persists across app restarts
 The local HTTP server uses a fixed port so its WebView storage origin remains stable. It also exposes
 LAN upload/camera endpoints on that port; use only on a trusted local network and do not forward the
 port to the public internet.
+
+The app's LAN endpoints have no authentication; use them only on a trusted local network. The host
+experiments in `../tools/camera-calibration/` are optional; the normal auto-calibration flow runs
+on-device.

@@ -18,9 +18,20 @@
 /android-app/debug.keystore
 /android-app/*.apk
 /android-app/*.idsig
+/tools/camera-calibration/__pycache__/
+/tools/camera-calibration/autocal_*.jpg
+/tools/camera-calibration/autocal_annot.png
+/tools/camera-calibration/lattice_alignment_debug.png
+/tools/camera-calibration/square_refined.png
+/tools/camera-calibration/grid.png
+/tools/camera-calibration/annot.png
+/tools/camera-calibration/last_auto.json
+/tools/camera-calibration/rounds.json
+/tools/camera-calibration/correction.json
 
 # misc
 .DS_Store
+.venv/
 *.pem
 
 # debug

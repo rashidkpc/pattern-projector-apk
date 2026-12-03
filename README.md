@@ -10,6 +10,8 @@ Pattern projector is a free and open source web app that helps users quickly cal
 
 This branch also contains an offline Android wrapper with camera-based auto-calibration. See
 [`android-app/README.md`](android-app/README.md) for build instructions and calibration details.
+Host-side camera calibration and image-analysis utilities are in
+[`tools/camera-calibration/`](tools/camera-calibration/README.md).
 
 ## What You’ll Need
 
