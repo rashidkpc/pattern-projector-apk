@@ -14,6 +14,10 @@
 
 # production
 /build
+/android-app/build/
+/android-app/debug.keystore
+/android-app/*.apk
+/android-app/*.idsig
 
 # misc
 .DS_Store

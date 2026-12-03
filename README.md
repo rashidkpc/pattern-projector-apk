@@ -6,6 +6,11 @@ It's in a private repo for now while I have fun rebuilding things and adding in 
 
 Pattern projector is a free and open source web app that helps users quickly calibrate projectors for sewing patterns. This project is currently in beta, so expect large changes and new features to be added as we iterate.
 
+## Android Offline App
+
+This branch also contains an offline Android wrapper with camera-based auto-calibration. See
+[`android-app/README.md`](android-app/README.md) for build instructions and calibration details.
+
 ## What You’ll Need
 
 - Projector: at least 720p recommended
