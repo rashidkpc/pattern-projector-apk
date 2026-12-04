@@ -5,11 +5,21 @@ and serves it locally. It includes a one-button, camera-driven calibration flow 
 
 ## Build
 
-Requirements: Android SDK platform 34, Build Tools 35.0.0, and JDK 11+. Set `ANDROID_HOME` if the SDK
-is not at `$HOME/android-sdk`, then run:
+To refresh the Android app's bundled website after changing the web source, run this from any
+directory:
 
 ```sh
-./build.sh pattern-projector.apk
+./android-app/update-web-assets.sh
+```
+
+It runs the static Next.js export and syncs it into `assets/www/` (omitting the unused 17 MB
+`demo.gif`). This requires the web dependencies (`npm ci`) and `rsync`.
+
+Requirements for the APK build: Android SDK platform 34, Build Tools 35.0.0, and JDK 11+. Set
+`ANDROID_HOME` if the SDK is not at `$HOME/android-sdk`, then run from the repository root:
+
+```sh
+./android-app/build.sh
 ```
 
 The signed APK is written under `build/`. When an Android NDK is available (set `ANDROID_NDK_HOME` or
@@ -42,3 +52,6 @@ port to the public internet.
 The app's LAN endpoints have no authentication; use them only on a trusted local network. The host
 experiments in `../tools/camera-calibration/` are optional; the normal auto-calibration flow runs
 on-device.
+
+When a LAN upload replaces an already-loaded file, the app keeps the current projection transform
+(including translation and rotation). First uploads still use the normal initial centering.

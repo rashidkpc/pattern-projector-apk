@@ -3,6 +3,7 @@ import {
   ReactNode,
   useState,
   useEffect,
+  useRef,
   SetStateAction,
   Dispatch,
 } from "react";
@@ -41,6 +42,7 @@ export default function Draggable({
   className,
   magnifying,
   setMagnifying,
+  preserveTransformOnFileChange,
   restoreTransforms,
   setRestoreTransforms,
   zoomedOut,
@@ -61,6 +63,7 @@ export default function Draggable({
   className: string;
   magnifying: boolean;
   setMagnifying: Dispatch<SetStateAction<boolean>>;
+  preserveTransformOnFileChange: boolean;
   setRestoreTransforms: Dispatch<SetStateAction<RestoreTransforms | null>>;
   restoreTransforms: RestoreTransforms | null;
   zoomedOut: boolean;
@@ -76,6 +79,8 @@ export default function Draggable({
 
   const transform = useTransformContext();
   const transformer = useTransformerContext();
+  const transformerRef = useRef(transformer);
+  transformerRef.current = transformer;
 
   const quarterInchPx = CSS_PIXELS_PER_INCH / 4;
   const halfCmPx = CSS_PIXELS_PER_INCH / 2.54 / 2;
@@ -206,8 +211,10 @@ export default function Draggable({
   ]);
 
   useEffect(() => {
-    transformer.setLocalTransform(Matrix.identity(3));
-  }, [file]);
+    if (!preserveTransformOnFileChange) {
+      transformerRef.current.setLocalTransform(Matrix.identity(3));
+    }
+  }, [file, preserveTransformOnFileChange]);
 
   useEffect(() => {
     if (!magnifying && !zoomedOut && restoreTransforms !== null) {

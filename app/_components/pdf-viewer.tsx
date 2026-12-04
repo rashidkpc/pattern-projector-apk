@@ -47,6 +47,7 @@ export default function PdfViewer({
   magnifying,
   setFileLoadStatus,
   setLineThicknessStatus,
+  preserveTransformOnFileChange,
   gridCenter,
   patternScale,
   setMenuStates,
@@ -65,6 +66,7 @@ export default function PdfViewer({
   magnifying: boolean;
   setFileLoadStatus: Dispatch<SetStateAction<LoadStatusEnum>>;
   setLineThicknessStatus: Dispatch<SetStateAction<LoadStatusEnum>>;
+  preserveTransformOnFileChange: boolean;
   gridCenter: Point;
   patternScale: number;
   setMenuStates: Dispatch<SetStateAction<MenuStates>>;
@@ -110,7 +112,7 @@ export default function PdfViewer({
       width,
       height,
     });
-    if (pageCount === 1) {
+    if (pageCount === 1 && !preserveTransformOnFileChange) {
       transformer.recenter(gridCenter, width, height);
     }
   }

@@ -110,6 +110,10 @@ export default function Page() {
     useState<LoadStatusEnum>(LoadStatusEnum.DEFAULT);
   const [perspective, setPerspective] = useState<Matrix>(Matrix.identity(3, 3));
   const [file, setFile] = useState<File | null>(null);
+  const [preserveTransformOnFileChange, setPreserveTransformOnFileChange] =
+    useState(false);
+  const currentFileRef = useRef<File | null>(null);
+  const preserveUploadedTransformRef = useRef(false);
   const [calibrationTransform, setCalibrationTransform] = useState<Matrix>(
     Matrix.identity(3, 3),
   );
@@ -305,6 +309,9 @@ export default function Page() {
     const { files } = e.target;
 
     if (files && files[0] && isValidFile(files[0])) {
+      setPreserveTransformOnFileChange(preserveUploadedTransformRef.current);
+      preserveUploadedTransformRef.current = false;
+      currentFileRef.current = files[0];
       setFile(files[0]);
       setFileLoadStatus(LoadStatusEnum.LOADING);
       setRestoreTransforms(null);
@@ -417,6 +424,9 @@ export default function Page() {
           for (const handle of launchParams.files) {
             if (handle.kind == "file") {
               const file = await (handle as FileSystemFileHandle).getFile();
+              currentFileRef.current = file;
+              preserveUploadedTransformRef.current = false;
+              setPreserveTransformOnFileChange(false);
               setFile(file);
               return;
             }
@@ -447,8 +457,13 @@ export default function Page() {
         }
         const file = new File([blob], name, { type });
         if (!isValidFile(file)) return "invalid";
-        const input = document.getElementById("pdfFile") as HTMLInputElement | null;
+        const input = document.getElementById(
+          "pdfFile",
+        ) as HTMLInputElement | null;
         if (!input) return "noinput";
+        // A LAN upload replacing a projected file should keep its current placement
+        // and rotation. First-time uploads still use the normal initial recenter.
+        preserveUploadedTransformRef.current = currentFileRef.current !== null;
         const dt = new DataTransfer();
         dt.items.add(file);
         input.files = dt.files;
@@ -683,6 +698,7 @@ export default function Page() {
                 setPerspective={setPerspective}
                 magnifying={magnifying}
                 setMagnifying={setMagnifying}
+                preserveTransformOnFileChange={preserveTransformOnFileChange}
                 setRestoreTransforms={setRestoreTransforms}
                 restoreTransforms={restoreTransforms}
                 zoomedOut={zoomedOut}
@@ -713,6 +729,9 @@ export default function Page() {
                     setLineThicknessStatus={setLineThicknessStatus}
                     setFileLoadStatus={setFileLoadStatus}
                     magnifying={magnifying}
+                    preserveTransformOnFileChange={
+                      preserveTransformOnFileChange
+                    }
                     gridCenter={getCalibrationCenterPoint(
                       width,
                       height,
