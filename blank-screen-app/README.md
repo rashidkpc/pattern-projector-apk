@@ -2,7 +2,7 @@
 
 A minimal full-screen Android app for a projector. It opens on black and has no visible controls,
 text, or menus. The remote's **Up** arrow cycles black → white → warm white; **Down** cycles in
-reverse. Warm white is `#FFF1DC`.
+reverse. Warm white is `#FFDBA8`.
 
 ## Build
 

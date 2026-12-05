@@ -11,7 +11,7 @@ public class MainActivity extends Activity {
     private static final int[] COLORS = {
             Color.BLACK,
             Color.WHITE,
-            Color.rgb(255, 241, 220)
+            Color.rgb(255, 219, 168)
     };
 
     private int colorIndex = 0;
