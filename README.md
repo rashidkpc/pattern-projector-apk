@@ -13,6 +13,11 @@ This branch also contains an offline Android wrapper with camera-based auto-cali
 Host-side camera calibration and image-analysis utilities are in
 [`tools/camera-calibration/`](tools/camera-calibration/README.md).
 
+## Blank Screen Android app
+
+[`blank-screen-app/`](blank-screen-app/README.md) builds a fullscreen blank projector screen. It
+starts black; remote Up/Down cycles black, white, and warm white.
+
 ## What You’ll Need
 
 - Projector: at least 720p recommended
